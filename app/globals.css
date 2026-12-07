@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Deep indigo-ink night + coral/amber melody accents (not purple-glow AI default) */
+  --RM-ink: #0a0c12;
+  --RM-deep: #121622;
+  --RM-panel: rgba(22, 28, 42, 0.82);
+  --RM-border: rgba(255, 214, 170, 0.16);
+  --RM-text: #f6f0e6;
+  --RM-muted: #a8a39a;
+  --RM-accent: #ff7a59;
+  --RM-accent-2: #f0b429;
+  --RM-teal: #3ecfbf;
+  --RM-glow: rgba(255, 122, 89, 0.24);
+}
+
+body {
+  color: var(--RM-text);
+  background: var(--RM-ink);
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.RM-shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(980px 520px at 12% -12%, rgba(255, 122, 89, 0.18), transparent 55%),
+    radial-gradient(860px 460px at 100% 0%, rgba(62, 207, 191, 0.12), transparent 50%),
+    radial-gradient(720px 420px at 50% 110%, rgba(240, 180, 41, 0.1), transparent 48%),
+    linear-gradient(168deg, #07090f 0%, #121622 46%, #0a0c12 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.RM-shell::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: soft-light;
+}
+
+.RM-brand {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(118deg, #f6f0e6 0%, #ff7a59 46%, #f0b429 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.RM-btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3.5 text-base font-semibold transition active:scale-[0.98] disabled:opacity-45 disabled:pointer-events-none;
+  background: linear-gradient(135deg, var(--RM-accent) 0%, #ff906f 50%, var(--RM-accent-2) 100%);
+  color: #140c08;
+  box-shadow: 0 12px 30px var(--RM-glow);
+}
+
+.RM-btn-ghost {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3.5 text-base font-semibold transition active:scale-[0.98] disabled:opacity-45;
+  background: rgba(246, 240, 230, 0.05);
+  border: 1px solid var(--RM-border);
+  color: var(--RM-text);
+}
+
+.RM-btn-danger {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3.5 text-base font-semibold transition active:scale-[0.98];
+  background: rgba(255, 80, 80, 0.16);
+  border: 1px solid rgba(255, 120, 120, 0.35);
+  color: #ffd0c8;
+}
+
+.RM-panel {
+  background: var(--RM-panel);
+  border: 1px solid var(--RM-border);
+  backdrop-filter: blur(12px);
+}
