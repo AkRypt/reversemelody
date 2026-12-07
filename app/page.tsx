@@ -328,6 +328,16 @@ export default function HomePage() {
             >
               Imitate the reverse
             </button>
+            <button
+              type="button"
+              className="RM-btn-danger w-full"
+              onClick={() => void playBuffer(original.buffer, "Original forward")}
+              disabled={playing}
+            >
+              {playing && playingLabel === "Original forward"
+                ? "Playing…"
+                : "Reveal original song"}
+            </button>
             <button type="button" className="RM-btn-ghost w-full" onClick={resetGame}>
               New game
             </button>
@@ -396,13 +406,13 @@ export default function HomePage() {
             )}
             <button
               type="button"
-              className="RM-btn-ghost w-full"
+              className="RM-btn-danger w-full"
               onClick={() => void playBuffer(original.buffer, "Original forward")}
               disabled={playing}
             >
               {playing && playingLabel === "Original forward"
                 ? "Playing…"
-                : "Play original forward"}
+                : "Reveal original song"}
             </button>
             <button
               type="button"
